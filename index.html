@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101b20" />
+    <title>Beacon Drift · Multiplayer arena</title>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <div class="brand"><i class="mark"></i> Driftworks</div>
+        <span id="network" class="connection" role="status">Connecting</span>
+      </div>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <span class="eyebrow">Multiplayer arena</span>
+          <h1>Beacon Drift<span>.</span></h1>
+        </div>
+        <p>
+          Race rival skimmers to the golden beacon. First pilot to collect five
+          wins.
+        </p>
+      </div>
+      <div class="layout">
+        <section class="stage" aria-label="WebGL arena">
+          <div class="stage-head">
+            <span><i class="square"></i> Frost Basin</span
+            ><span id="round" class="tag">Arena preview</span>
+          </div>
+          <div class="viewport">
+            <canvas
+              tabindex="-1"
+              aria-label="Skimmers and the golden beacon on the arena floor"
+            ></canvas>
+            <div id="graphicsError" hidden role="alert">
+              WebGL2 is unavailable. Enable hardware acceleration or use another
+              browser.
+            </div>
+          </div>
+          <div class="stage-foot">
+            <span><i class="gem"></i> Beacon</span
+            ><span id="pilots">2–8 pilots</span>
+          </div>
+        </section>
+        <aside>
+          <form id="lobby">
+            <span class="eyebrow">Flight deck</span>
+            <h2>Join the arena</h2>
+            <label for="name">Pilot name</label
+            ><input
+              id="name"
+              required
+              maxlength="18"
+              autocomplete="nickname"
+              placeholder="Your callsign"
+            />
+            <label for="code">Room code</label
+            ><input
+              id="code"
+              value="APCIDA"
+              required
+              pattern="[A-Za-z0-9\-]{1,12}"
+              maxlength="12"
+              autocapitalize="characters"
+              spellcheck="false"
+              title="1–12 letters, numbers or hyphens"
+            />
+            <small>Share this code with your group.</small>
+            <button id="join" class="primary" disabled>
+              Enter arena <b>↗</b>
+            </button>
+          </form>
+          <div id="room" hidden>
+            <span class="eyebrow" id="roomCode"></span>
+            <h2>Standings</h2>
+            <ol id="ranks"></ol>
+            <button id="restart" class="primary">Restart round <b>↻</b></button>
+            <button id="leave" class="secondary">Leave room</button>
+          </div>
+          <p id="notice" role="status"></p>
+        </aside>
+      </div>
+      <div id="pad" hidden aria-label="Touch controls">
+        <div>
+          <button data-dir="up" aria-label="Move up">↑</button>
+          <div>
+            <button data-dir="left" aria-label="Move left">←</button
+            ><button data-dir="down" aria-label="Move down">↓</button
+            ><button data-dir="right" aria-label="Move right">→</button>
+          </div>
+        </div>
+        <button id="pulse">Pulse</button>
+      </div>
+      <section class="controls" aria-label="Pilot controls">
+        <h2>Pilot controls</h2>
+        <div><kbd>W A S D</kbd><span>or arrows to steer</span></div>
+        <div><kbd>Space</kbd><span>pulse nearby rivals</span></div>
+      </section>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
